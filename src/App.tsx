@@ -11,7 +11,6 @@ import {
 import { ComponentCard } from './components/ComponentCard';
 import { WorkbenchModal } from './components/WorkbenchModal';
 import { NvLogo } from './components/NvLogo';
-import { AuraxMediaLibraryShowcase } from './components/AuraxMediaLibraryShowcase';
 import { sanitizeSearchQuery } from './utils/securityGuard';
 
 const ACCENT_OPTIONS: { id: AccentColor; dot: string }[] = [
@@ -31,7 +30,6 @@ export function App() {
   const [selectedVariant, setSelectedVariant] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
-  const [showAuraxMedia, setShowAuraxMedia] = useState(false);
 
   const [globalSettings, setGlobalSettings] = useState<PlaygroundSettings>({
     theme: 'dark',
@@ -204,17 +202,6 @@ export function App() {
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setShowAuraxMedia((v) => !v)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
-                  showAuraxMedia
-                    ? 'bg-[#1b74ff] text-white shadow-sm'
-                    : 'bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20'
-                }`}
-              >
-                <span>★ Aurax Media Library</span>
-              </button>
-              <button
-                type="button"
                 onClick={() => {
                   setSelectedCategory('all');
                   setSelectedBatch('all');
@@ -286,11 +273,6 @@ export function App() {
 
       {/* Main Content Container */}
       <main className="max-w-7xl w-full mx-auto flex-1 px-4 sm:px-6 py-6 space-y-6">
-        {/* Featured Aurax Media Library Interactive Suite */}
-        {showAuraxMedia && (
-          <AuraxMediaLibraryShowcase settings={globalSettings} />
-        )}
-
         {/* Minimal Results Status & Pagination */}
         <div className="flex items-center justify-between text-xs text-zinc-400">
           <span>

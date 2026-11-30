@@ -8,6 +8,7 @@ import {
 import { PlaygroundSettings, VaultComponent } from '../data/registry';
 import { resolveThemeClasses } from '../utils/themeEngine';
 import { Batch001Renderer } from '../batches/Batch001_Inputs';
+import { FolderOpen, Image as ImageIcon, Upload, Trash2 } from 'lucide-react';
 
 interface LivePreviewProps {
   component: VaultComponent;
@@ -29,6 +30,61 @@ export const LiveComponentRenderer: React.FC<LivePreviewProps> = ({ component, s
   const renderByCategory = () => {
     if (component.batchNumber === 1) {
       return <Batch001Renderer component={component} settings={settings} />;
+    }
+    if (component.archetype.includes('Media Gallery')) {
+      return (
+        <div className="w-full space-y-2.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className={`font-semibold flex items-center gap-1.5 ${tc.textPrimary}`}>
+              <ImageIcon className="w-3.5 h-3.5 text-[#1b74ff]" />
+              {component.archetype}
+            </span>
+            <span className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-[#1b74ff]/15 text-[#1b74ff]">
+              1200 × 800 px
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <div
+              onClick={() => setSelectedTab(0)}
+              className={`aspect-[3/2] rounded-lg border ${tc.surfaceSubtle} flex flex-col items-center justify-center gap-1 cursor-pointer`}
+            >
+              <FolderOpen className="w-5 h-5 text-[#1b74ff]" />
+              <span className="text-[10px] font-medium">Folders (4)</span>
+            </div>
+            {[
+              { id: 1, label: 'hero-1200x800.jpg', fit: true },
+              { id: 2, label: 'banner-1920.jpg', fit: false }
+            ].map((img, i) => (
+              <div
+                key={img.id}
+                onClick={() => setSelectedTab(i + 1)}
+                className={`relative aspect-[3/2] rounded-lg border overflow-hidden cursor-pointer flex flex-col justify-end p-1.5 ${
+                  selectedTab === i + 1 ? 'border-[#1b74ff] ring-2 ring-[#1b74ff]/30' : tc.surfaceSubtle
+                } ${!img.fit ? 'opacity-50' : ''}`}
+              >
+                <span
+                  className={`absolute top-1 left-1 px-1 py-0.2 rounded text-[9px] font-mono ${
+                    img.fit ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-600 text-white'
+                  }`}
+                >
+                  {img.fit ? '1200×800' : '1920×600'}
+                </span>
+                <span className="text-[10px] truncate font-mono">{img.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between pt-1 text-[11px]">
+            <span className={tc.textMuted}>4 folders · 18 files</span>
+            <button
+              type="button"
+              onClick={() => setToggled(!toggled)}
+              className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#1b74ff] text-white cursor-pointer"
+            >
+              {toggled ? 'Inserted ✓' : 'Insert Media'}
+            </button>
+          </div>
+        </div>
+      );
     }
     switch (component.category) {
       case 'inputs': {

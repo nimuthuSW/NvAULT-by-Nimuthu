@@ -1,5 +1,7 @@
 import { AccentColor, DensityMode, PlaygroundSettings, RadiusPreset, VaultComponent } from '../data/registry';
 import { generateBatch001Code } from '../batches/Batch001_Inputs';
+import rawMediaGalleryDialog from '../media-library/MediaGalleryDialog.js?raw';
+import rawMediaPickerField from '../media-library/MediaPickerField.js?raw';
 
 export interface ThemeClasses {
   stageBg: string;
@@ -164,6 +166,9 @@ export function generateComponentCode(
 ): string {
   if (comp.batchNumber === 1) {
     return generateBatch001Code(comp, settings, format);
+  }
+  if (comp.archetype.includes('Media Gallery')) {
+    return comp.variantIndex % 2 === 0 ? rawMediaGalleryDialog : rawMediaPickerField;
   }
   const tc = resolveThemeClasses(comp, settings);
   const compFuncName = comp.name.replace(/[^a-zA-Z0-9]/g, '');

@@ -80,15 +80,15 @@ export const CATEGORIES: CategoryMeta[] = [
     count: 240,
     batchStart: 1,
     batchEnd: 12,
-    description: 'Accessible inputs, OTP fields, Aurax media pickers, dropzones, and multi-step controls.',
+    description: 'Accessible inputs, OTP fields, media library pickers, dropzones, and multi-step controls.',
     iconName: 'FormInput',
     archetypes: [
-      'Floating Label Input', 'OTP Verification Field', 'Command Search Bar', 'File Dropzone Upload',
+      'Floating Label Input', 'OTP Verification Field', 'Media Gallery Dialog & Picker', 'File Dropzone Upload',
       'Dual Range Slider', 'Multi-Tag Chip Input', 'Currency & Crypto Swap Input', 'Date Range Picker',
       'Color Swatch Picker', 'Credit Card Checkout Input', 'Phone Country Input', 'Password Strength Meter',
       'Inline Editable Field', 'Rich Text Mini-Toolbar', 'Mention Autocomplete Input', 'Schedule Time Slot Picker',
       'Toggle Switch Card', 'Segmented Radio Pill', 'Stepper Quantity Counter', 'API Key Masked Input',
-      'Aurax MediaGallery Picker', 'Dimension-Locked Dropzone', 'Multi-File Upload Queue', 'Markdown Live Editor'
+      'Command Search Bar', 'Dimension-Locked Dropzone', 'Multi-File Upload Queue', 'Markdown Live Editor'
     ]
   },
   {
@@ -182,7 +182,7 @@ export const CATEGORIES: CategoryMeta[] = [
       'Glass Modal Dialog', 'Slide-Over Detail Drawer', 'Stacked Toast Notification', 'Rich Profile Popover',
       'Keyboard Shortcut Tooltip', 'System Announcement Banner', 'Destructive Confirm Modal', 'Right-Click Context Menu',
       'Mobile Pull Bottom Sheet', 'Feature Spotlight Tour', 'Cookie Consent Floating Bar', 'Share Link Dialog',
-      'Feedback Emoji Popover', 'Aurax Fullscreen Media Dialog', 'Command Action Sheet', 'Inline Rename Popover'
+      'Feedback Emoji Popover', 'Fullscreen Media Gallery Dialog', 'Command Action Sheet', 'Inline Rename Popover'
     ]
   },
   {
