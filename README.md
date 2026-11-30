@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/logo.svg" width="88" height="88" alt="NvAULT Logo" />
+</p>
+
 # ⚡ NvAULT — 1,500+ Free Multi-Setting React Components
 
 **NvAULT** (by Nimuthu) is an open-source **React 19 + Tailwind CSS v4** component registry featuring **1,500 production-ready UI components** across 12 categories (150 core archetypes × 10 design system presets).

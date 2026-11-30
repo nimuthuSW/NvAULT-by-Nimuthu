@@ -10,6 +10,7 @@ import {
 } from './data/registry';
 import { ComponentCard } from './components/ComponentCard';
 import { WorkbenchModal } from './components/WorkbenchModal';
+import { NvLogo } from './components/NvLogo';
 import { sanitizeSearchQuery } from './utils/securityGuard';
 
 const ACCENT_OPTIONS: { id: AccentColor; dot: string }[] = [
@@ -85,12 +86,7 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           {/* Logo */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white text-xs">
-              Nv
-            </div>
-            <span className="font-bold text-sm tracking-tight text-white">
-              NvAULT
-            </span>
+            <NvLogo size={30} showWordmark={true} />
             <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-500">
               1,500 components
             </span>
