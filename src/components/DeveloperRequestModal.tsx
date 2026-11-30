@@ -46,13 +46,17 @@ export const DeveloperRequestModal: React.FC<DeveloperRequestModalProps> = ({
   };
 
   const handleOpenGitHubIssue = () => {
-    const issueTitle = encodeURIComponent(`[Component Request] ${title || submitted?.title || 'New Component'}`);
+    const cleanTitle = (title || submitted?.title || 'New Component').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 120);
+    const cleanDesc = (description || submitted?.description || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, 1500);
+    const cleanContact = (contact || 'Community Member').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 120);
+
+    const issueTitle = encodeURIComponent(`[Component Request] ${cleanTitle}`);
     const issueBody = encodeURIComponent(
       `### Component / Feature Request\n\n` +
       `- **Category:** ${category}\n` +
       `- **Priority:** ${priority.toUpperCase()}\n` +
-      `- **Requested By:** ${contact || 'Community Member'}\n\n` +
-      `### Description & Requirements\n${description || submitted?.description || ''}\n\n` +
+      `- **Requested By:** ${cleanContact}\n\n` +
+      `### Description & Requirements\n${cleanDesc}\n\n` +
       `---\n*Submitted from the NvAULT Live Playground*`
     );
     window.open(
@@ -63,14 +67,18 @@ export const DeveloperRequestModal: React.FC<DeveloperRequestModalProps> = ({
   };
 
   const handleSendEmail = () => {
-    const subject = encodeURIComponent(`[NvAULT Request] ${title || submitted?.title || 'Custom Component'}`);
+    const cleanTitle = (title || submitted?.title || 'Custom Component').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 120);
+    const cleanDesc = (description || submitted?.description || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, 1500);
+    const cleanContact = (contact || 'Anonymous').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 120);
+
+    const subject = encodeURIComponent(`[NvAULT Request] ${cleanTitle}`);
     const body = encodeURIComponent(
       `Hi Nimuthu,\n\nI'd like to request a new component/feature on NvAULT:\n\n` +
-      `Title: ${title || submitted?.title}\n` +
+      `Title: ${cleanTitle}\n` +
       `Category: ${category}\n` +
       `Priority: ${priority}\n` +
-      `Details:\n${description || submitted?.description}\n\n` +
-      `Contact: ${contact}`
+      `Details:\n${cleanDesc}\n\n` +
+      `Contact: ${cleanContact}`
     );
     window.location.href = `mailto:nimuthusw4@gmail.com?subject=${subject}&body=${body}`;
   };
@@ -119,6 +127,7 @@ export const DeveloperRequestModal: React.FC<DeveloperRequestModalProps> = ({
                   <input
                     type="text"
                     required
+                    maxLength={120}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Drag-and-drop Gantt Chart, Stripe Checkout Modal, Multi-step Stepper..."
@@ -169,6 +178,7 @@ export const DeveloperRequestModal: React.FC<DeveloperRequestModalProps> = ({
                 </label>
                 <textarea
                   rows={3}
+                  maxLength={1500}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe the behavior, responsive breakpoints, props, or paste a reference link..."
@@ -182,6 +192,7 @@ export const DeveloperRequestModal: React.FC<DeveloperRequestModalProps> = ({
                 </label>
                 <input
                   type="text"
+                  maxLength={120}
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="@github-handle or you@domain.com"

@@ -109,9 +109,9 @@ export function resolveThemeClasses(
 ): ThemeClasses {
   const isLight = settings.theme === 'light';
   const isContrast = settings.theme === 'contrast';
-  const accent = ACCENT_MAP[settings.accent];
-  const rad = RADIUS_MAP[settings.radius];
-  const den = DENSITY_MAP[settings.density];
+  const accent = ACCENT_MAP[settings.accent] ?? ACCENT_MAP.indigo;
+  const rad = RADIUS_MAP[settings.radius] ?? RADIUS_MAP.xl;
+  const den = DENSITY_MAP[settings.density] ?? DENSITY_MAP.default;
   const tone = comp.variant.styleTone;
 
   let cardBg = isLight ? 'bg-white' : isContrast ? 'bg-black' : 'bg-zinc-900/90';

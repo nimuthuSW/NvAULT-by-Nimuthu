@@ -5,6 +5,7 @@ import {
   type CategoryId,
   type VaultComponent,
 } from '../data/registry';
+import { escapeJsxComment } from './securityGuard';
 
 export interface RegistryFilePayload {
   path: string;
@@ -147,7 +148,7 @@ export function getComponentManifest(
     `}) => {`,
     `  return (`,
     `    <div data-nvault-id="${component.codeId}" data-theme={theme} className={className}>`,
-    `      {/* ${component.description} */}`,
+    `      {/* ${escapeJsxComment(component.description)} */}`,
     `    </div>`,
     `  );`,
     `};`,
