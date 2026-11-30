@@ -66,7 +66,7 @@ export const CATEGORIES: CategoryMeta[] = [
     description: 'Accessible inputs, OTP fields, command comboboxes, dropzones, and multi-step controls.',
     iconName: 'FormInput',
     archetypes: [
-      'Floating Label Input', 'OTP Verification Field', 'Command Search Bar', 'File Dropzone Upload',
+      'Aurax MediaGalleryDialog & Picker', 'OTP Verification Field', 'Command Search Bar', 'File Dropzone Upload',
       'Dual Range Slider', 'Multi-Tag Select', 'Currency & Crypto Input', 'Date Range Picker',
       'Color Swatch Picker', 'Credit Card Checkout Input', 'Phone Country Input', 'Password Strength Input',
       'Inline Editable Field', 'Rich Text Toolbar Input', 'Mention Autocomplete', 'Schedule Time Slot Picker',
