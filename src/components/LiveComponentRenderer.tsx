@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { PlaygroundSettings, VaultComponent } from '../data/registry';
 import { resolveThemeClasses } from '../utils/themeEngine';
+import { Batch001Renderer } from '../batches/Batch001_Inputs';
 
 interface LivePreviewProps {
   component: VaultComponent;
@@ -26,6 +27,9 @@ export const LiveComponentRenderer: React.FC<LivePreviewProps> = ({ component, s
 
   // Render category-authentic interactive UI
   const renderByCategory = () => {
+    if (component.batchNumber === 1) {
+      return <Batch001Renderer component={component} settings={settings} />;
+    }
     switch (component.category) {
       case 'inputs': {
         if (idx === 0) {

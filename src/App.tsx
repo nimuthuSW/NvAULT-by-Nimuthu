@@ -4,7 +4,7 @@ import {
   ChevronLeft, ChevronRight, SlidersHorizontal
 } from 'lucide-react';
 import {
-  AccentColor, ALL_COMPONENTS, CATEGORIES, CategoryId,
+  AccentColor, ALL_BATCHES, ALL_COMPONENTS, CATEGORIES, CategoryId,
   PlaygroundSettings, ThemeMode, VARIANT_MODIFIERS,
   VaultComponent, ViewportMode
 } from './data/registry';
@@ -23,14 +23,15 @@ const ACCENT_OPTIONS: { id: AccentColor; dot: string }[] = [
   { id: 'cyan', dot: 'bg-cyan-500' }
 ];
 
-const ITEMS_PER_PAGE = 18;
+const ITEMS_PER_PAGE = 20;
 
 export function App() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
+  const [selectedBatch, setSelectedBatch] = useState<number | 'all'>(1);
   const [selectedVariant, setSelectedVariant] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
-  const [showAuraxMedia, setShowAuraxMedia] = useState(true);
+  const [showAuraxMedia, setShowAuraxMedia] = useState(false);
 
   const [globalSettings, setGlobalSettings] = useState<PlaygroundSettings>({
     theme: 'dark',
@@ -59,6 +60,7 @@ export function App() {
   const filteredComponents = useMemo(() => {
     const q = sanitizeSearchQuery(searchQuery).toLowerCase();
     return ALL_COMPONENTS.filter((comp) => {
+      if (selectedBatch !== 'all' && comp.batchNumber !== selectedBatch) return false;
       if (selectedCategory !== 'all' && comp.category !== selectedCategory) return false;
       if (selectedVariant !== 'all' && comp.variant.id !== selectedVariant) return false;
       if (!q) return true;
@@ -69,7 +71,7 @@ export function App() {
         comp.variant.badge.toLowerCase().includes(q)
       );
     });
-  }, [selectedCategory, selectedVariant, searchQuery]);
+  }, [selectedBatch, selectedCategory, selectedVariant, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredComponents.length / ITEMS_PER_PAGE));
   const currentSlice = useMemo(() => {
@@ -90,7 +92,7 @@ export function App() {
           <div className="flex items-center gap-2.5 shrink-0">
             <NvLogo size={30} showWordmark={true} />
             <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-500">
-              1,500 components
+              2,000 components (100 batches × 20)
             </span>
           </div>
 
@@ -213,20 +215,26 @@ export function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setSelectedCategory('all')}
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSelectedBatch('all');
+                }}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
-                  selectedCategory === 'all'
+                  selectedCategory === 'all' && selectedBatch === 'all'
                     ? 'bg-zinc-100 text-zinc-950'
                     : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900'
                 }`}
               >
-                All (1,500)
+                All (2,000)
               </button>
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setSelectedBatch('all');
+                  }}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition whitespace-nowrap cursor-pointer ${
                     selectedCategory === cat.id
                       ? 'bg-zinc-100 text-zinc-950'
@@ -238,8 +246,25 @@ export function App() {
               ))}
             </div>
 
-            {/* Compact Style Preset Dropdown */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            {/* 100-Batch Selector + Style Preset Dropdown */}
+            <div className="flex items-center gap-2 shrink-0">
+              <select
+                value={selectedBatch}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSelectedBatch(val === 'all' ? 'all' : Number(val));
+                  if (val !== 'all') setSelectedCategory('all');
+                }}
+                aria-label="Select Batch (1 to 100)"
+                className="bg-zinc-900 border border-indigo-500/40 rounded-lg px-2.5 py-1 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500"
+              >
+                <option value="all">All 100 Batches (2,000)</option>
+                {ALL_BATCHES.map((b) => (
+                  <option key={b.batchNumber} value={b.batchNumber}>
+                    {b.handcraftedReady ? '✓ ' : ''}Batch #{String(b.batchNumber).padStart(3, '0')} ({b.codeRange})
+                  </option>
+                ))}
+              </select>
               <SlidersHorizontal className="w-3.5 h-3.5 text-zinc-500" />
               <select
                 value={selectedVariant}

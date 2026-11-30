@@ -1,4 +1,5 @@
 import { AccentColor, DensityMode, PlaygroundSettings, RadiusPreset, VaultComponent } from '../data/registry';
+import { generateBatch001Code } from '../batches/Batch001_Inputs';
 
 export interface ThemeClasses {
   stageBg: string;
@@ -161,6 +162,9 @@ export function generateComponentCode(
   settings: PlaygroundSettings,
   format: 'tsx' | 'jsx'
 ): string {
+  if (comp.batchNumber === 1) {
+    return generateBatch001Code(comp, settings, format);
+  }
   const tc = resolveThemeClasses(comp, settings);
   const compFuncName = comp.name.replace(/[^a-zA-Z0-9]/g, '');
   const isTS = format === 'tsx';
