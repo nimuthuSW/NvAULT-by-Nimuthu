@@ -20,6 +20,45 @@
   color-scheme: only dark;
 }
 
+/* Mobile viewport containment rules so wide flex rows, inputs, grids, and badges never spill outside the mobile card box */
+.nv-mobile-frame * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.nv-mobile-frame .flex:not(.flex-col) {
+  flex-wrap: wrap;
+}
+
+.nv-mobile-frame input,
+.nv-mobile-frame select,
+.nv-mobile-frame textarea {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.nv-mobile-frame table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.nv-mobile-frame pre,
+.nv-mobile-frame code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nv-mobile-frame .grid-cols-6 {
+  gap: 0.25rem !important;
+}
+
+.nv-mobile-frame .grid-cols-4,
+.nv-mobile-frame .grid-cols-5 {
+  gap: 0.35rem !important;
+}
+
 /* Custom scrollbar for code blocks and sidebar */
 ::-webkit-scrollbar {
   width: 6px;

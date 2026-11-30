@@ -13,6 +13,8 @@ interface LivePreviewProps {
 
 export const LiveComponentRenderer: React.FC<LivePreviewProps> = ({ component, settings }) => {
   const tc = resolveThemeClasses(component, settings);
+  const isMobile = settings.viewport === 'mobile';
+  const isTablet = settings.viewport === 'tablet';
 
   const renderByGroup = () => {
     switch (component.category) {
@@ -41,21 +43,26 @@ export const LiveComponentRenderer: React.FC<LivePreviewProps> = ({ component, s
 
   return (
     <div
-      className={`w-full ${tc.stageBg} p-3.5 transition-colors duration-200 flex items-center justify-center min-h-[190px]`}
+      className={`w-full ${tc.stageBg} p-3 transition-colors duration-200 flex items-center justify-center min-h-[190px] overflow-hidden`}
     >
       <div
-        className={`w-full transition-all duration-300 ${
-          settings.viewport === 'mobile'
-            ? 'max-w-[320px]'
-            : settings.viewport === 'tablet'
-            ? 'max-w-[520px]'
+        data-viewport={settings.viewport}
+        className={`@container nv-viewport-frame w-full min-w-0 transition-all duration-300 mx-auto ${
+          isMobile
+            ? 'max-w-[300px] nv-mobile-frame'
+            : isTablet
+            ? 'max-w-[500px]'
             : 'max-w-full'
         }`}
       >
         <div
-          className={`w-full ${tc.cardBg} ${tc.cardBorder} ${tc.radiusClass} ${tc.padClass} transition-all`}
+          className={`w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden ${tc.cardBg} ${tc.cardBorder} ${tc.radiusClass} ${
+            isMobile ? 'p-3' : tc.padClass
+          } transition-all`}
         >
-          {renderByGroup()}
+          <div className="w-full min-w-0 max-w-full">
+            {renderByGroup()}
+          </div>
         </div>
       </div>
     </div>
