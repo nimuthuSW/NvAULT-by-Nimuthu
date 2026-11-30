@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   X, Sun, Moon, Contrast, Smartphone, Tablet, Monitor, Copy, Check,
-  Terminal, Sparkles, CheckCircle2, Sliders
+  Terminal, Sparkles, CheckCircle2, Sliders, Download
 } from 'lucide-react';
 import {
   AccentColor, DensityMode, PlaygroundSettings, RadiusPreset,
@@ -9,6 +9,7 @@ import {
 } from '../data/registry';
 import { LiveComponentRenderer } from './LiveComponentRenderer';
 import { generateComponentCode } from '../utils/themeEngine';
+import { recordCodeCopy, recordComponentDownload } from '../utils/telemetry';
 
 interface WorkbenchModalProps {
   component: VaultComponent | null;
@@ -35,8 +36,13 @@ export const WorkbenchModal: React.FC<WorkbenchModalProps> = ({
 
   const handleCopy = () => {
     navigator.clipboard.writeText(code);
+    recordCodeCopy(component.codeId);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
+  };
+
+  const handleDownload = () => {
+    recordComponentDownload(component.codeId, component.name, code, codeFormat);
   };
 
   return (
@@ -227,14 +233,24 @@ export const WorkbenchModal: React.FC<WorkbenchModalProps> = ({
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="px-3 py-1 rounded-md text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-white flex items-center gap-1.5 cursor-pointer"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied to Clipboard' : 'Copy Code'}</span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  className="px-3 py-1 rounded-md text-xs font-semibold bg-emerald-600/20 border border-emerald-500/30 hover:bg-emerald-600/30 text-emerald-300 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download .{codeFormat}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="px-3 py-1 rounded-md text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-white flex items-center gap-1.5 cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? 'Copied to Clipboard' : 'Copy Code'}</span>
+                </button>
+              </div>
             </div>
 
             <pre className="p-4 text-xs font-mono text-zinc-300 overflow-auto max-h-[340px] leading-relaxed">

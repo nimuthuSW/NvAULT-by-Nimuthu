@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Sun, Moon, Smartphone, Monitor, Code2, Eye, Copy, Check, Maximize2 } from 'lucide-react';
+import { Sun, Moon, Smartphone, Monitor, Code2, Eye, Copy, Check, Maximize2, Download } from 'lucide-react';
 import { PlaygroundSettings, ThemeMode, VaultComponent, ViewportMode } from '../data/registry';
 import { LiveComponentRenderer } from './LiveComponentRenderer';
 import { generateComponentCode } from '../utils/themeEngine';
+import { recordCodeCopy, recordComponentDownload } from '../utils/telemetry';
 
 interface ComponentCardProps {
   component: VaultComponent;
@@ -32,8 +33,14 @@ export const ComponentCard: React.FC<ComponentCardProps> = ({
   const handleCopyCode = () => {
     const code = generateComponentCode(component, effectiveSettings, 'tsx');
     navigator.clipboard.writeText(code);
+    recordCodeCopy(component.codeId);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
+  };
+
+  const handleDownloadCode = () => {
+    const code = generateComponentCode(component, effectiveSettings, 'tsx');
+    recordComponentDownload(component.codeId, component.name, code, 'tsx');
   };
 
   return (
@@ -98,6 +105,16 @@ export const ComponentCard: React.FC<ComponentCardProps> = ({
           >
             {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
+          </button>
+
+          {/* Download .tsx File */}
+          <button
+            type="button"
+            onClick={handleDownloadCode}
+            title="Download standalone .tsx file"
+            className="p-1.5 rounded-md text-zinc-400 hover:text-emerald-400 hover:bg-zinc-800/80 transition cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
           </button>
 
           {/* Expand Modal */}

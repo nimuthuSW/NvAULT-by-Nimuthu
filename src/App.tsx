@@ -1,7 +1,8 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   Search, Sun, Moon, Smartphone, Tablet, Monitor,
-  ChevronLeft, ChevronRight, SlidersHorizontal, Sparkles, Code2, Layers
+  ChevronLeft, ChevronRight, SlidersHorizontal, Sparkles, Code2, Layers,
+  Eye, Download, MessageSquarePlus
 } from 'lucide-react';
 import {
   AccentColor, ALL_BATCHES, ALL_COMPONENTS, CATEGORIES, CategoryId,
@@ -11,7 +12,14 @@ import {
 import { ComponentCard } from './components/ComponentCard';
 import { WorkbenchModal } from './components/WorkbenchModal';
 import { NvLogo } from './components/NvLogo';
+import { DeveloperRequestModal } from './components/DeveloperRequestModal';
 import { sanitizeSearchQuery } from './utils/securityGuard';
+import {
+  getTelemetryStats,
+  recordSiteVisit,
+  subscribeTelemetry,
+  TelemetryStats
+} from './utils/telemetry';
 
 const ACCENT_OPTIONS: { id: AccentColor; dot: string }[] = [
   { id: 'indigo', dot: 'bg-indigo-500' },
@@ -42,6 +50,14 @@ export function App() {
     component: VaultComponent;
     settings: PlaygroundSettings;
   } | null>(null);
+
+  const [requestModalOpen, setRequestModalOpen] = useState(false);
+  const [telemetry, setTelemetry] = useState<TelemetryStats>(() => getTelemetryStats());
+
+  useEffect(() => {
+    recordSiteVisit().then(setTelemetry);
+    return subscribeTelemetry(setTelemetry);
+  }, []);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -191,6 +207,16 @@ export function App() {
                 />
               ))}
             </div>
+
+            {/* Request Component Button */}
+            <button
+              type="button"
+              onClick={() => setRequestModalOpen(true)}
+              className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+            >
+              <MessageSquarePlus className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Request Component</span>
+            </button>
           </div>
         </div>
 
@@ -267,18 +293,35 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0 text-[11px]">
-            <div className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300">
-              <Layers className="w-3.5 h-3.5 text-indigo-400" />
-              <span><strong className="text-white">12</strong> Categories</span>
+            <div
+              title="Live Site Visits"
+              className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300"
+            >
+              <Eye className="w-3.5 h-3.5 text-indigo-400" />
+              <span>
+                <strong className="text-white font-mono">{telemetry.visits.toLocaleString()}</strong> Visits
+              </span>
             </div>
-            <div className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span><strong className="text-white">10</strong> Style Presets</span>
+            <div
+              title="Total Component Downloads & Code Copies"
+              className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-400" />
+              <span>
+                <strong className="text-white font-mono">
+                  {(telemetry.downloads + telemetry.copies).toLocaleString()}
+                </strong>{' '}
+                Downloads & Copies
+              </span>
             </div>
-            <div className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300">
-              <Code2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span><strong className="text-white">MIT</strong> Open Source</span>
-            </div>
+            <button
+              type="button"
+              onClick={() => setRequestModalOpen(true)}
+              className="px-3 py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 flex items-center gap-1.5 text-indigo-300 font-semibold transition cursor-pointer"
+            >
+              <MessageSquarePlus className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Request from Developer</span>
+            </button>
           </div>
         </section>
 
@@ -371,6 +414,12 @@ export function App() {
         component={inspected?.component ?? null}
         initialSettings={inspected?.settings ?? globalSettings}
         onClose={() => setInspected(null)}
+      />
+
+      {/* Request from the Developer Modal */}
+      <DeveloperRequestModal
+        open={requestModalOpen}
+        onClose={() => setRequestModalOpen(false)}
       />
     </div>
   );
