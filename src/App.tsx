@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   Search, Sun, Moon, Smartphone, Tablet, Monitor,
-  ChevronLeft, ChevronRight, SlidersHorizontal
+  ChevronLeft, ChevronRight, SlidersHorizontal, Sparkles, Code2, Layers
 } from 'lucide-react';
 import {
   AccentColor, ALL_BATCHES, ALL_COMPONENTS, CATEGORIES, CategoryId,
@@ -247,7 +247,41 @@ export function App() {
       </header>
 
       {/* Main Content Container */}
-      <main className="max-w-7xl w-full mx-auto flex-1 px-4 sm:px-6 py-6 space-y-6">
+      <main className="max-w-7xl w-full mx-auto flex-1 px-4 sm:px-6 py-6 space-y-5">
+        {/* Compact Welcome & Info Home Banner */}
+        <section className="rounded-xl border border-zinc-800/80 bg-gradient-to-r from-zinc-900/90 via-zinc-900/50 to-indigo-950/30 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-400">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Welcome to NvAULT</span>
+            </div>
+            <h1 className="text-base sm:text-lg font-bold tracking-tight text-white">
+              2,000+ Free, Multi-Setting React & Tailwind CSS Components
+            </h1>
+            <p className="text-xs text-zinc-400 max-w-2xl">
+              Explore live interactive components across 12 categories. Switch between{' '}
+              <span className="text-zinc-200 font-medium">Light & Dark mode</span>, test{' '}
+              <span className="text-zinc-200 font-medium">Mobile / Tablet / Desktop</span> viewports, customize accent tokens, and copy standalone{' '}
+              <span className="text-zinc-200 font-mono">TSX/JSX</span> code in one click.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0 text-[11px]">
+            <div className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300">
+              <Layers className="w-3.5 h-3.5 text-indigo-400" />
+              <span><strong className="text-white">12</strong> Categories</span>
+            </div>
+            <div className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300">
+              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <span><strong className="text-white">10</strong> Style Presets</span>
+            </div>
+            <div className="px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/70 flex items-center gap-1.5 text-zinc-300">
+              <Code2 className="w-3.5 h-3.5 text-emerald-400" />
+              <span><strong className="text-white">MIT</strong> Open Source</span>
+            </div>
+          </div>
+        </section>
+
         {/* Minimal Results Status & Pagination */}
         <div className="flex items-center justify-between text-xs text-zinc-400">
           <span>
