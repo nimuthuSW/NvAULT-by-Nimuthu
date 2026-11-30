@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nv-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <linearGradient id="nv-primary" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="nv-accent" x1="30" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Vault Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nv-bg)" stroke="url(#nv-primary)" stroke-width="2.5" />
+
+  <!-- Subtle Inner Vault Frame -->
+  <rect x="7" y="7" width="50" height="50" rx="12" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" />
+
+  <!-- Geometric Interlocking N + V Monogram -->
+  <!-- Left Pillar & Diagonal of N -->
+  <path
+    d="M15 46V18L31 44V18"
+    stroke="url(#nv-primary)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Interlocking V Wing -->
+  <path
+    d="M31 18L40 46L50 18"
+    stroke="url(#nv-accent)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Core Vault Spark Node -->
+  <circle cx="31" cy="18" r="3" fill="#22d3ee" />
+</svg>
