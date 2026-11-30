@@ -296,7 +296,7 @@ export const ALL_COMPONENTS: VaultComponent[] = (() => {
           archetypeIndex: archIdx,
           variant,
           variantIndex: varIdx,
-          description: `Batch #${batchNumber} (${batchSlot}/20) • Production-ready ${archetype.toLowerCase()} with ${variant.label} (${variant.badge}) styling, dark/light mode, and responsive container breakpoints.`,
+          description: `Production-ready ${archetype.toLowerCase()} with ${variant.label} (${variant.badge}) styling, dark/light mode, and responsive container breakpoints.`,
           tags: [
             `batch-${batchNumber}`,
             cat.name.split(' ')[0].toLowerCase(),
