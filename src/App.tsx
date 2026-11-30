@@ -11,6 +11,8 @@ import {
 } from './data/registry';
 import { ComponentCard } from './components/ComponentCard';
 import { WorkbenchModal } from './components/WorkbenchModal';
+import { StatsRibbon } from './components/StatsRibbon';
+import { sanitizeSearchQuery } from './utils/securityGuard';
 
 const ACCENT_OPTIONS: { id: AccentColor; label: string; dot: string }[] = [
   { id: 'indigo', label: 'Indigo', dot: 'bg-indigo-500' },
@@ -55,7 +57,7 @@ export function App() {
   }, []);
 
   const filteredComponents = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = sanitizeSearchQuery(searchQuery).toLowerCase();
     return ALL_COMPONENTS.filter((comp) => {
       if (selectedCategory !== 'all' && comp.category !== selectedCategory) return false;
       if (selectedVariant !== 'all' && comp.variant.id !== selectedVariant) return false;
@@ -389,6 +391,7 @@ export function App() {
 
         {/* Main Component Feed */}
         <main className="flex-1 min-w-0 space-y-6">
+          <StatsRibbon />
           {/* Hero / Category Banner */}
           <div className="rounded-2xl border border-zinc-800/90 bg-gradient-to-r from-zinc-900/90 via-zinc-900/60 to-indigo-950/30 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
