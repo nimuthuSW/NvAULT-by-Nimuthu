@@ -1,7 +1,8 @@
 import { AccentColor, DensityMode, PlaygroundSettings, RadiusPreset, VaultComponent } from '../data/registry';
-import { generateBatch001Code } from '../batches/Batch001_Inputs';
-import rawMediaGalleryDialog from '../media-library/MediaGalleryDialog.js?raw';
-import rawMediaPickerField from '../media-library/MediaPickerField.js?raw';
+import { generateGroupACode } from '../archetypes/GroupA_InputsButtonsNav';
+import { generateGroupBCode } from '../archetypes/GroupB_CardsDataCharts';
+import { generateGroupCCode } from '../archetypes/GroupC_OverlaysMarketingAuth';
+import { generateGroupDCode } from '../archetypes/GroupD_EcommerceAiFeedback';
 
 export interface ThemeClasses {
   stageBg: string;
@@ -164,63 +165,26 @@ export function generateComponentCode(
   settings: PlaygroundSettings,
   format: 'tsx' | 'jsx'
 ): string {
-  if (comp.batchNumber === 1) {
-    return generateBatch001Code(comp, settings, format);
+  switch (comp.category) {
+    case 'inputs':
+    case 'buttons':
+    case 'navigation':
+      return generateGroupACode(comp, settings, format);
+
+    case 'cards':
+    case 'data-display':
+    case 'charts':
+      return generateGroupBCode(comp, settings, format);
+
+    case 'overlays':
+    case 'marketing':
+    case 'auth':
+      return generateGroupCCode(comp, settings, format);
+
+    case 'ecommerce':
+    case 'ai-chat':
+    case 'feedback-states':
+    default:
+      return generateGroupDCode(comp, settings, format);
   }
-  if (comp.archetype.includes('Media Gallery')) {
-    return comp.variantIndex % 2 === 0 ? rawMediaGalleryDialog : rawMediaPickerField;
-  }
-  const tc = resolveThemeClasses(comp, settings);
-  const compFuncName = comp.name.replace(/[^a-zA-Z0-9]/g, '');
-  const isTS = format === 'tsx';
-  const propsSig = isTS
-    ? `({ className = '' }: { className?: string })`
-    : `({ className = '' })`;
-
-  return `import React, { useState } from 'react';
-
-/**
- * NvAULT Component: ${comp.codeId} — ${comp.name}
- * Category: ${comp.categoryName} | Variant: ${comp.variant.badge}
- * Pre-configured Settings:
- * - Theme: ${settings.theme}
- * - Responsive: Mobile-first + Container Query ready (@container)
- * - Accent: ${settings.accent} | Radius: ${settings.radius} | Density: ${settings.density}
- */
-export function ${compFuncName}${propsSig} {
-  const [active, setActive] = useState${isTS ? '<boolean>' : ''}(false);
-
-  return (
-    <div className={\`@container w-full ${tc.stageBg} p-4 \${className}\`}>
-      <div className="mx-auto w-full max-w-xl ${tc.cardBg} ${tc.cardBorder} ${tc.radiusClass} ${tc.padClass} transition-all duration-200">
-        <div className="flex flex-col @sm:flex-row @sm:items-center justify-between ${tc.gapClass}">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium border ${tc.accentSoft} ${tc.buttonRadius}">
-              <span>${comp.codeId}</span>
-              <span>•</span>
-              <span>${comp.variant.badge}</span>
-            </div>
-            <h3 className="text-base font-semibold tracking-tight ${tc.textPrimary}">
-              ${comp.archetype}
-            </h3>
-            <p className="text-xs ${tc.textSecondary}">
-              ${comp.description}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 pt-2 @sm:pt-0 shrink-0">
-            <button
-              type="button"
-              onClick={() => setActive(!active)}
-              className="px-3.5 py-2 text-xs font-medium text-white ${tc.accentBg} ${tc.accentHover} ${tc.buttonRadius} transition-transform active:scale-95 cursor-pointer"
-            >
-              {active ? 'Active State' : 'Trigger Action'}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-`;
 }
