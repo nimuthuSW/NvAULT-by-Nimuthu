@@ -2817,7 +2817,7 @@ export function ${O}${k} {
 ${re}
 
 ---
-*Submitted from the NvAULT Live Playground*`);window.open(`https://github.com/nimuthuSW/NvAULT-by-Nimuthu/issues/new?title=${oe}&body=${ne}`,"_blank","noopener,noreferrer")},_=()=>{const B=(l||(M==null?void 0:M.title)||"Custom Component").replace(/[\u0000-\u001F\u007F]/g,"").trim().slice(0,120),re=(g||(M==null?void 0:M.description)||"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").trim().slice(0,1500),pe=(k||"Anonymous").replace(/[\u0000-\u001F\u007F]/g,"").trim().slice(0,120),oe=encodeURIComponent(`[NvAULT Request] ${B}`),ne=encodeURIComponent(`Hi Nimuthu,
+*Submitted from the NvAULT Live Playground*`);window.open(`https://github.com/nimuthuSW/nvault/issues/new?title=${oe}&body=${ne}`,"_blank","noopener,noreferrer")},_=()=>{const B=(l||(M==null?void 0:M.title)||"Custom Component").replace(/[\u0000-\u001F\u007F]/g,"").trim().slice(0,120),re=(g||(M==null?void 0:M.description)||"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").trim().slice(0,1500),pe=(k||"Anonymous").replace(/[\u0000-\u001F\u007F]/g,"").trim().slice(0,120),oe=encodeURIComponent(`[NvAULT Request] ${B}`),ne=encodeURIComponent(`Hi Nimuthu,
 
 I'd like to request a new component/feature on NvAULT:
 
