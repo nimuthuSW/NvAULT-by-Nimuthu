@@ -60,7 +60,7 @@ export const DeveloperRequestModal: React.FC<DeveloperRequestModalProps> = ({
       `---\n*Submitted from the NvAULT Live Playground*`
     );
     window.open(
-      `https://github.com/nimuthuSW/NvAULT-by-Nimuthu/issues/new?title=${issueTitle}&body=${issueBody}`,
+      `https://github.com/nimuthuSW/nvault/issues/new?title=${issueTitle}&body=${issueBody}`,
       '_blank',
       'noopener,noreferrer'
     );

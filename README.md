@@ -42,8 +42,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/nimuthuSW/NvAULT-by-Nimuthu.git
-cd NvAULT-by-Nimuthu
+git clone https://github.com/nimuthuSW/nvault.git
+cd nvault
 
 # Install dependencies
 npm install
